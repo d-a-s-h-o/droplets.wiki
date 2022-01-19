@@ -4,7 +4,7 @@
 
 # Pre-built
 ### Prerequisites
-* Pulled Image | `docker pull thenullnetwork/torhost:latest`
+* Pulled Image | `docker pull onionz/apache2:latest`
 
 [Now proceed to the installation](#install)
 
@@ -15,17 +15,17 @@
 1. `mkdir /host`
 2. `git clone https://github.com/d-a-s-h-o/tor-droplet-hosting.git /host`
 3. `cd /host/docker`
-4. `docker build -t thenullnetwork/torhost:latest .`
+4. `docker build -t onionz/apache2 .`
 
-**You must include the `.` and the space before it at the end. The build should take between 1-5 minutes.**
+**You must include the `.` and the space before it at the end. The build should take between 3-15 minutes.**
 
 [Now proceed to the installation](#install)
 
 
 # Install
-1. `docker run --restart unless-stopped -h torhost --name torhost -p 8080:80 -p 7662:7662 -p 222:22 -p 224:24 -p 4200:4200 thenullnetwork/torhost:latest`
-2. `docker exec -it torhost bash`
-3. `./setup` (You can safely ignore those errors)
-4. Fill in all the appropriate information, putting `minnty` as the password for the jack and root account (explanation on how to change it later is included), and filling in your database details as appropriate (if they already exist). If you don't have a database already, you can create one inside your droplet.
-5. `cat public.url` to get your public url for your hidden service. There you will find a link to your private url, where you can make edits and upload files to your website. Your droplet will run until you turn off the docker daemon, essentially until you power off your PC.
-
+Pre-req. These require you to be root. Run `sudo su` to become root.
+1. `cp /host/app.sh /usr/bin/ddd`
+2. `chmod +x /usr/bin/ddd`
+3. `ddd -n dashed_droplet`
+4. The public URL is where your site is visible. The private URL is where you can make edits and upload files to your website. Your droplet will run until you turn off the docker daemon, essentially until you power off your PC.
+5. Ignore the database password as that is only for cloud droplets.
